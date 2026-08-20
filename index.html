@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="彭文佳的个人主页 - 湘潭大学机械设计制造及其自动化专业，热爱人工智能">
+  <title>彭文佳 | 个人主页</title>
+
+  <!-- 无 JS 时保证元素可见；有 JS 时由脚本接管动画 -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- 外部资源预连接（仅 Tailwind CDN） -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+
+  <!-- Tailwind CSS（defer 异步加载，不阻塞渲染） -->
+  <script src="https://cdn.tailwindcss.com" defer></script>
+
+  <!-- 关键渲染路径 CSS：在 Tailwind 加载前保证基础可读性 -->
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Helvetica,Arial,sans-serif;background:#020617;color:#f8fafc;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+    header,main,footer,nav{position:relative;z-index:1}
+    .min-h-screen{min-height:100vh}
+    .container,.max-w-6xl,.max-w-5xl,.max-w-4xl,.max-w-3xl,.max-w-2xl{width:100%;margin-left:auto;margin-right:auto;padding-left:1rem;padding-right:1rem}
+    .mx-auto{margin-left:auto;margin-right:auto}
+    .px-4{padding-left:1rem;padding-right:1rem}
+    .text-center{text-align:center}
+    .hidden{display:none}
+    .flex{display:flex}
+    .grid{display:grid}
+    @media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}
+    @media(min-width:1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}
+  </style>
+
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-light: #1e293b;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #34d399;
+      --accent-violet: #a78bfa;
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a, button {
+      touch-action: manipulation;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    /* 确保内容层位于背景之上 */
+    header, main, footer, nav {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 背景 Canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 极光/网格背景层 */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 50%, rgba(139, 92, 246, 0.1), transparent),
+        radial-gradient(ellipse 50% 30% at 20% 80%, rgba(16, 185, 129, 0.1), transparent),
+        var(--bg);
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: floatBlob 20s ease-in-out infinite;
+    }
+
+    .aurora-blob-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.5), transparent 70%);
+      top: -10%;
+      left: -10%;
+      animation-delay: 0s;
+    }
+
+    .aurora-blob-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.45), transparent 70%);
+      top: 30%;
+      right: -15%;
+      animation-delay: -7s;
+    }
+
+    .aurora-blob-3 {
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.4), transparent 70%);
+      bottom: 10%;
+      left: 20%;
+      animation-delay: -14s;
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translate(0, var(--parallax-y, 0px)) scale(1); }
+      25% { transform: translate(60px, calc(40px + var(--parallax-y, 0px))) scale(1.05); }
+      50% { transform: translate(-40px, calc(80px + var(--parallax-y, 0px))) scale(0.95); }
+      75% { transform: translate(30px, calc(-50px + var(--parallax-y, 0px))) scale(1.02); }
+    }
+
+    /* 顶部进度条 */
+    #progressBar {
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+    }
+
+    /* 打字机光标 */
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.1em;
+      background: linear-gradient(180deg, var(--accent-cyan), var(--accent-emerald));
+      margin-left: 4px;
+      border-radius: 2px;
+      vertical-align: middle;
+      animation: blink 1.1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    /* 滚动渐入：无 JS 时元素完全可见；有 JS 时初始隐藏，进入视口后播放 */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+    .reveal-delay-5 { transition-delay: 0.40s; }
+
+    /* 滚动视差层 */
+    .parallax-layer {
+      will-change: transform;
+      transition: transform 0.1s linear;
+    }
+
+    /* 滚动火花粒子 */
+    .scroll-spark {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      animation: sparkFade 0.9s ease-out forwards;
+    }
+
+    @keyframes sparkFade {
+      0% {
+        opacity: 0.9;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(var(--spark-drift, -40px)) scale(0.2);
+      }
+    }
+
+    /* 滚动进入时的闪光扫过效果 */
+    .flash-reveal {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flash-reveal::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.18) 50%,
+        transparent 70%
+      );
+      transform: translateX(-100%);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 10;
+    }
+
+    .flash-reveal.do-flash::after {
+      animation: shineSweep 0.9s ease-out forwards;
+    }
+
+    @keyframes shineSweep {
+      0% {
+        transform: translateX(-100%);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+
+    /* 卡片悬停光晕 + 白色填充覆盖 */
+    .glow-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .glow-card > *:not(.hover-fill):not(.tree-sprite):not(.grass-sprite):not(.project-popup) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .glow-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(34, 211, 238, 0.12), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .glow-card:hover::before {
+      opacity: 1;
+    }
+
+    /* 多色悬停填充层：从中心扩散覆盖卡片 */
+    .hover-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(224,242,254,0.96) 45%, rgba(34,211,238,0.85) 100%);
+      transform: scale(0);
+      transform-origin: center;
+      border-radius: inherit;
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hover-fill.theme-cyan {
+      background: linear-gradient(135deg, rgba(207,250,254,0.98) 0%, rgba(103,232,249,0.96) 45%, rgba(8,145,178,0.85) 100%);
+    }
+
+    .hover-fill.theme-blue {
+      background: linear-gradient(135deg, rgba(219,234,254,0.98) 0%, rgba(147,197,253,0.96) 45%, rgba(37,99,235,0.85) 100%);
+    }
+
+    .hover-fill.theme-emerald {
+      background: linear-gradient(135deg, rgba(209,250,229,0.98) 0%, rgba(110,231,183,0.96) 45%, rgba(5,150,105,0.85) 100%);
+    }
+
+    .hover-fill.theme-violet {
+      background: linear-gradient(135deg, rgba(237,233,254,0.98) 0%, rgba(167,139,250,0.96) 45%, rgba(109,40,217,0.85) 100%);
+    }
+
+    .hover-fill.theme-amber {
+      background: linear-gradient(135deg, rgba(254,243,199,0.98) 0%, rgba(252,211,77,0.96) 45%, rgba(217,119,6,0.85) 100%);
+    }
+
+    .hover-fill.theme-rose {
+      background: linear-gradient(135deg, rgba(255,228,230,0.98) 0%, rgba(253,164,175,0.96) 45%, rgba(225,29,72,0.85) 100%);
+    }
+
+    .glow-card:hover .hover-fill {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .glow-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -12px rgba(34, 211, 238, 0.2);
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+
+    /* 卡片悬停时文字颜色变化（适配各色背景） */
+    .glow-card:hover .text-slate-100,
+    .glow-card:hover .text-slate-200 {
+      color: #0f172a;
+    }
+
+    .glow-card:hover .text-slate-300,
+    .glow-card:hover .text-slate-400,
+    .glow-card:hover .text-slate-500 {
+      color: #334155;
+    }
+
+    .glow-card:hover .text-cyan-400 {
+      color: #0e7490;
+    }
+
+    .glow-card:hover .text-emerald-400 {
+      color: #047857;
+    }
+
+    .glow-card:hover .text-violet-200,
+    .glow-card:hover .text-violet-400 {
+      color: #5b21b6;
+    }
+
+    .glow-card:hover .text-amber-400 {
+      color: #b45309;
+    }
+
+    .glow-card:hover .text-rose-400 {
+      color: #be123c;
+    }
+
+    .glow-card:hover code {
+      background: rgba(15, 23, 42, 0.1);
+      color: #0f172a;
+    }
+
+    .glow-card:hover .skill-chip {
+      background: rgba(15, 23, 42, 0.08);
+      border-color: rgba(15, 23, 42, 0.2);
+    }
+
+    /* 证书卡片：鼠标轨迹丛生树木（3D 立体真实效果） */
+    #certificates .glow-card {
+      perspective: 900px;
+      overflow: hidden;
+    }
+
+    .tree-sprite,
+    .grass-sprite {
+      position: absolute;
+      pointer-events: none;
+      transform-origin: bottom center;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    .tree-sprite {
+      animation: treeGrow 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .tree-sprite svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.32));
+    }
+
+    .grass-sprite {
+      animation: grassGrow 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .grass-sprite svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes treeGrow {
+      0% {
+        transform: scale(0) translateY(30px) rotateX(45deg) rotateZ(var(--start-rotate, -6deg));
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      45% {
+        transform: scale(1.08) translateY(-4px) rotateX(0deg) rotateZ(var(--mid-rotate, 4deg));
+        opacity: 1;
+      }
+      60% {
+        transform: scale(0.98) translateY(0) rotateX(0deg) rotateZ(var(--end-rotate, -2deg));
+        opacity: 0.95;
+      }
+      80% {
+        transform: scale(1) translateY(0) rotateX(0deg) rotateZ(0deg);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1) translateY(0) rotateX(0deg) rotateZ(0deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes grassGrow {
+      0% {
+        transform: scaleY(0) translateY(6px);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      55% {
+        transform: scaleY(1.15) translateY(-2px);
+        opacity: 1;
+      }
+      100% {
+        transform: scaleY(1) translateY(0);
+        opacity: 0;
+      }
+    }
+
+    /* 项目经历：触碰点位旋转弹出图片（放大 + 出现特效） */
+    .project-popup {
+      position: fixed;
+      pointer-events: none;
+      width: 190px;
+      height: 135px;
+      border-radius: 14px;
+      border: 2px dashed rgba(34, 211, 238, 0.55);
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 12px;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(0) rotate(-18deg);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.4), 0 0 24px rgba(34, 211, 238, 0.15);
+      overflow: hidden;
+    }
+
+    .project-popup.show {
+      transform: translate(-50%, -50%) scale(1) rotate(8deg);
+      opacity: 1;
+      animation: popupGlow 1.6s ease-in-out infinite;
+    }
+
+    .project-popup img {
+      animation: imgReveal 0.55s cubic-bezier(0.22, 1, 0.42, 1) both;
+    }
+
+    .project-popup::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.22) 50%, transparent 62%);
+      transform: translateX(-100%);
+      animation: shimmer 0.75s ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes popupGlow {
+      0%, 100% {
+        box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.4), 0 0 24px rgba(34, 211, 238, 0.15);
+      }
+      50% {
+        box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.4), 0 0 48px rgba(34, 211, 238, 0.38);
+      }
+    }
+
+    @keyframes imgReveal {
+      0% {
+        transform: scale(0.82);
+        opacity: 0;
+        filter: blur(10px) brightness(1.35);
+      }
+      60% {
+        filter: blur(0) brightness(1.08);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+        filter: blur(0) brightness(1);
+      }
+    }
+
+    @keyframes shimmer {
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    /* 气泡提示 */
+    #toast {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    #toast.hide {
+      opacity: 0;
+      transform: translate(-50%, 12px);
+    }
+
+    /* 导航链接下划线动效 */
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* 技能标签 */
+    .skill-chip {
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .skill-chip:hover {
+      transform: translateY(-2px);
+    }
+
+    /* 证书骨架屏 */
+    .cert-skeleton {
+      background: linear-gradient(90deg, #0f172a 25%, #1e293b 50%, #0f172a 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .cert-img.loaded {
+      opacity: 1;
+    }
+
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* 减少动画偏好 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .js .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-50">
+
+  <!-- 动态背景层 -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob aurora-blob-1 parallax-layer" data-speed="0.15"></div>
+    <div class="aurora-blob aurora-blob-2 parallax-layer" data-speed="0.25"></div>
+    <div class="aurora-blob aurora-blob-3 parallax-layer" data-speed="0.2"></div>
+  </div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- 全局滚动进度条 -->
+  <div id="progressBar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-cyan-400 to-emerald-400 z-[200] w-0"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti" class="fixed inset-0 pointer-events-none z-[150]"></canvas>
+
+  <!-- 气泡反馈 -->
+  <div id="toast" class="fixed bottom-28 left-1/2 -translate-x-1/2 z-[160] opacity-0 transform translate-y-3 pointer-events-none">
+    <div class="px-5 py-2.5 rounded-full bg-slate-900/90 backdrop-blur-md border border-slate-700/50 text-sm text-slate-100 shadow-2xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastText">提示内容</span>
+    </div>
+  </div>
+
+  <!-- 顶部导航 -->
+  <nav id="topNav" class="fixed top-1 left-0 right-0 z-[100] transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14 rounded-2xl px-5 mt-3 border border-transparent transition-all duration-300" id="navInner">
+        <a href="#top" class="text-lg font-bold tracking-tight bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">彭文佳</a>
+        <div class="hidden sm:flex items-center gap-7 text-sm font-medium text-slate-400">
+          <a href="#about" class="nav-link hover:text-slate-100 transition-colors">关于</a>
+          <a href="#education" class="nav-link hover:text-slate-100 transition-colors">教育</a>
+          <a href="#skills" class="nav-link hover:text-slate-100 transition-colors">技能</a>
+          <a href="#certificates" class="nav-link hover:text-slate-100 transition-colors">证书</a>
+          <a href="#projects" class="nav-link hover:text-slate-100 transition-colors">项目</a>
+          <a href="#contact" class="nav-link hover:text-slate-100 transition-colors">联系</a>
+        </div>
+        <button id="mobileMenuBtn" class="sm:hidden p-2 text-slate-300 hover:text-white" aria-label="菜单">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- 移动端菜单 -->
+    <div id="mobileMenu" class="hidden sm:hidden absolute top-full left-4 right-4 mt-2 rounded-xl bg-slate-900/95 backdrop-blur-lg border border-slate-700/50 p-4 shadow-2xl">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
+        <a href="#about" class="py-3 px-3 rounded-lg hover:bg-slate-800/60 hover:text-white transition-colors min-h-[44px] flex items-center">关于</a>
+        <a href="#education" class="py-3 px-3 rounded-lg hover:bg-slate-800/60 hover:text-white transition-colors min-h-[44px] flex items-center">教育</a>
+        <a href="#skills" class="py-3 px-3 rounded-lg hover:bg-slate-800/60 hover:text-white transition-colors min-h-[44px] flex items-center">技能</a>
+        <a href="#certificates" class="py-3 px-3 rounded-lg hover:bg-slate-800/60 hover:text-white transition-colors min-h-[44px] flex items-center">证书</a>
+        <a href="#projects" class="py-3 px-3 rounded-lg hover:bg-slate-800/60 hover:text-white transition-colors min-h-[44px] flex items-center">项目</a>
+        <a href="#contact" class="py-3 px-3 rounded-lg hover:bg-slate-800/60 hover:text-white transition-colors min-h-[44px] flex items-center">联系</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 首屏 Hero -->
+  <header id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <!-- 背景光晕 -->
+    <div class="absolute top-1/4 -left-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="reveal">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/60 border border-slate-700/50 text-xs sm:text-sm text-slate-300 mb-6 backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          湘潭大学 · 机械设计制造及其自动化 · 2026级
+        </div>
+      </div>
+
+      <h1 class="reveal reveal-delay-1 text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6">
+        <span class="bg-gradient-to-r from-cyan-300 via-slate-100 to-emerald-300 bg-clip-text text-transparent">彭文佳</span>
+      </h1>
+
+      <div class="reveal reveal-delay-2 h-12 sm:h-14 flex items-center justify-center text-lg sm:text-2xl md:text-3xl font-medium text-slate-300 mb-8">
+        <span id="typewriter" class="typing-text"></span><span class="cursor"></span>
+      </div>
+
+      <p class="reveal reveal-delay-3 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
+        热爱 <span class="text-cyan-400 font-semibold">人工智能</span> 的学习者，善于用视觉化方式表达复杂信息。已完成阿里云达摩院人工智能训练师初、高级认证，独立开发并上线多款应用，具备从需求分析到部署运维的全流程实践能力。
+      </p>
+
+      <div class="reveal reveal-delay-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button id="copyEmailBtn" class="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-500 text-white font-semibold shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/></svg>
+          复制邮箱
+        </button>
+        <a id="sayHiBtn" href="mailto:1718413091@qq.com?subject=你好，彭文佳" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-900/60 border border-slate-700/50 text-slate-200 font-semibold hover:bg-slate-800/60 hover:border-slate-600 hover:text-white hover:scale-[1.03] active:scale-[0.98] transition-all duration-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          打招呼
+        </a>
+      </div>
+
+      <div class="reveal reveal-delay-5 mt-16 flex items-center justify-center gap-6 text-slate-500 text-sm">
+        <a href="mailto:1718413091@qq.com" class="hover:text-cyan-400 transition-colors">1718413091@qq.com</a>
+        <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+        <a href="tel:13751548379" class="hover:text-cyan-400 transition-colors">13751548379</a>
+      </div>
+    </div>
+
+    <!-- 滚动提示 -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-500 text-xs animate-bounce">
+      <span>向下滚动</span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-28 md:space-y-36">
+
+    <!-- 关于 / 个人宣言 -->
+    <section id="about" class="reveal">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">关于我</h2>
+        <p class="text-lg text-slate-400 leading-relaxed">
+          以工程思维理解世界，以代码与视觉创造价值。始终保持对新技术的敏感度，乐于将 AI 工具与设计表达融合，打造有温度、有体验感的数字作品。
+        </p>
+      </div>
+    </section>
+
+    <!-- 教育背景 -->
+    <section id="education">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3 bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">教育背景</h2>
+        <p class="text-slate-400">Engineering × AI 的跨学科成长路径</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="reveal flash-reveal glow-card bg-slate-900/50 backdrop-blur-md border border-slate-700/50 rounded-2xl p-6 sm:p-8 shadow-xl" data-hover-theme="blue">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <h3 class="text-xl font-bold text-slate-100">湘潭大学</h3>
+              <p class="text-slate-400 text-sm mt-1">机械设计制造及其自动化 · 本科</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-slate-800 text-cyan-400 text-xs font-semibold whitespace-nowrap">2026.09 – 2030.06</span>
+          </div>
+          <ul class="space-y-3 text-slate-400 text-sm sm:text-base">
+            <li class="flex gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2.5 shrink-0"></span>主修课程：工程制图、机械原理、机械设计、材料力学、C语言程序设计、电工电子技术等，夯实工程基础与逻辑思维。</li>
+            <li class="flex gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2.5 shrink-0"></span>自主拓展人工智能方向，完成阿里云达摩院人工智能训练师初、高级认证，具备跨学科技术整合能力。</li>
+            <li class="flex gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2.5 shrink-0"></span>积极参与校园科技类社团与学科竞赛，负责活动宣传物料设计与新媒体剪辑，持续提升视觉表达与团队协作能力。</li>
+          </ul>
+        </div>
+
+        <div class="reveal reveal-delay-1 flash-reveal glow-card bg-slate-900/50 backdrop-blur-md border border-slate-700/50 rounded-2xl p-6 sm:p-8 shadow-xl" data-hover-theme="emerald">
+          <h3 class="text-xl font-bold text-slate-100 mb-4 flex items-center gap-2">
+            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+            成长轨迹
+          </h3>
+          <ul class="space-y-3 text-slate-400 text-sm sm:text-base">
+            <li class="flex gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2.5 shrink-0"></span>系统学习 Prompt Engineering 与大模型应用方法，通过 AI 训练师认证，将 AI 工具融入学习与项目 workflow。</li>
+            <li class="flex gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2.5 shrink-0"></span>持续产出可运行的作品，在实践中迭代技术栈与产品设计思维。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专业技能与兴趣爱好 -->
+    <section id="skills">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3 bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">技能与兴趣</h2>
+        <p class="text-slate-400">AI 工具链 + 视觉表达 + 工程思维</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div class="reveal flash-reveal glow-card bg-slate-900/50 backdrop-blur-md border border-slate-700/50 rounded-2xl p-6 sm:p-8 shadow-xl" data-hover-theme="violet">
+          <h3 class="text-lg font-bold text-slate-100 mb-5 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-violet-500/20 text-violet-400 flex items-center justify-center text-sm">AI</span>
+            AI 与应用
+          </h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-chip px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-200 text-sm">Prompt Engineering</span>
+            <span class="skill-chip px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-200 text-sm">数据标注</span>
+            <span class="skill-chip px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-200 text-sm">模型评测</span>
+            <span class="skill-chip px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-200 text-sm">智能客服调优</span>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1 flash-reveal glow-card bg-slate-900/50 backdrop-blur-md border border-slate-700/50 rounded-2xl p-6 sm:p-8 shadow-xl" data-hover-theme="emerald">
+          <h3 class="text-lg font-bold text-slate-100 mb-5 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm">⚙</span>
+            工具与部署
+          </h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-chip px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-200 text-sm">Netlify</span>
+            <span class="skill-chip px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-200 text-sm">Git 基础</span>
+            <span class="skill-chip px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-200 text-sm">跨终端调试</span>
+            <span class="skill-chip px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-200 text-sm">PPT 设计</span>
+            <span class="skill-chip px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-200 text-sm">短视频剪辑</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2 glow-card bg-slate-900/50 backdrop-blur-md border border-slate-700/50 rounded-2xl p-6 sm:p-8 shadow-xl" data-hover-theme="cyan">
+        <h3 class="text-lg font-bold text-slate-100 mb-5 flex items-center gap-2">
+          <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>
+          兴趣爱好
+        </h3>
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 text-slate-400 text-sm sm:text-base">
+          <li class="flex gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2.5 shrink-0"></span>持续关注大模型、AIGC 与智能交互前沿动态，热衷于将 AI 工具落地到个人项目与内容创作中。</li>
+          <li class="flex gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2.5 shrink-0"></span>对游戏化交互、科幻题材与视觉设计有浓厚兴趣，尝试将技术与游戏机制结合打造可玩性强的应用。</li>
+          <li class="flex gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2.5 shrink-0"></span>喜欢用 PPT 与视频剪辑把复杂信息结构化呈现，追求「让信息一看就懂」的视觉表达。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 获奖与证书 -->
+    <section id="certificates">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3 bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">证书认证</h2>
+        <p class="text-slate-400">阿里云达摩院人工智能训练师官方认证</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 高级证书 -->
+        <div class="reveal flash-reveal glow-card no-hover-fill bg-slate-900/50 backdrop-blur-md border border-slate-700/50 rounded-2xl overflow-hidden shadow-xl">
+          <div class="relative aspect-[400/260] overflow-hidden bg-slate-800">
+            <div class="cert-skeleton absolute inset-0"></div>
+            <img data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260' viewBox='0 0 400 260'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='260' fill='url(%23g)' rx='16'/%3E%3Crect x='18' y='18' width='364' height='224' fill='none' stroke='rgba(255,255,255,0.35)' stroke-width='2' rx='12'/%3E%3Ccircle cx='200' cy='65' r='28' fill='rgba(255,255,255,0.15)'/%3E%3Cpath d='M190 55 L200 70 L215 50' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='200' y='125' text-anchor='middle' fill='white' font-size='24' font-weight='bold' font-family='Arial,sans-serif'%3EAI TRAINER%3C/text%3E%3Ctext x='200' y='155' text-anchor='middle' fill='white' font-size='18' font-family='Arial,sans-serif'%3EADVANCED%3C/text%3E%3Ctext x='200' y='195' text-anchor='middle' fill='rgba(255,255,255,0.85)' font-size='14' font-family='Arial,sans-serif'%3EAlibaba DAMO Academy%3C/text%3E%3Ctext x='200' y='222' text-anchor='middle' fill='rgba(255,255,255,0.7)' font-size='12' font-family='Arial,sans-serif'%3EAIT260804153928000193%3C/text%3E%3C/svg%3E" alt="人工智能训练师高级证书" loading="lazy" decoding="async" class="cert-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700">
+          </div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-lg font-bold text-slate-100">人工智能训练师（高级）</h3>
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-semibold">2026.08</span>
+            </div>
+            <p class="text-slate-400 text-sm mb-3">阿里云达摩院 · 有效期至 2027.08</p>
+            <code class="inline-block px-3 py-1.5 rounded-lg bg-slate-800 text-cyan-400 text-xs font-mono">AIT260804153928000193</code>
+          </div>
+        </div>
+
+        <!-- 初级证书 -->
+        <div class="reveal reveal-delay-1 flash-reveal glow-card no-hover-fill bg-slate-900/50 backdrop-blur-md border border-slate-700/50 rounded-2xl overflow-hidden shadow-xl">
+          <div class="relative aspect-[400/260] overflow-hidden bg-slate-800">
+            <div class="cert-skeleton absolute inset-0"></div>
+            <img data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260' viewBox='0 0 400 260'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='260' fill='url(%23g)' rx='16'/%3E%3Crect x='18' y='18' width='364' height='224' fill='none' stroke='rgba(255,255,255,0.35)' stroke-width='2' rx='12'/%3E%3Ccircle cx='200' cy='65' r='28' fill='rgba(255,255,255,0.15)'/%3E%3Cpath d='M190 55 L200 70 L215 50' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='200' y='125' text-anchor='middle' fill='white' font-size='24' font-weight='bold' font-family='Arial,sans-serif'%3EAI TRAINER%3C/text%3E%3Ctext x='200' y='155' text-anchor='middle' fill='white' font-size='18' font-family='Arial,sans-serif'%3EJUNIOR%3C/text%3E%3Ctext x='200' y='195' text-anchor='middle' fill='rgba(255,255,255,0.85)' font-size='14' font-family='Arial,sans-serif'%3EAlibaba DAMO Academy%3C/text%3E%3Ctext x='200' y='222' text-anchor='middle' fill='rgba(255,255,255,0.7)' font-size='12' font-family='Arial,sans-serif'%3EAIT260731173139000131%3C/text%3E%3C/svg%3E" alt="人工智能训练师初级证书" loading="lazy" decoding="async" class="cert-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700">
+          </div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-lg font-bold text-slate-100">人工智能训练师（初级）</h3>
+              <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-semibold">2026.07</span>
+            </div>
+            <p class="text-slate-400 text-sm mb-3">阿里云达摩院 · 有效期至 2027.07</p>
+            <code class="inline-block px-3 py-1.5 rounded-lg bg-slate-800 text-cyan-400 text-xs font-mono">AIT260731173139000131</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 项目成果 -->
+    <section id="projects">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3 bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">项目成果</h2>
+        <p class="text-slate-400">从想法到上线的完整实践</p>
+      </div>
+
+      <div class="space-y-8">
+        <!-- Project 1 -->
+        <div class="reveal flash-reveal glow-card no-hover-fill bg-slate-900/50 backdrop-blur-md border border-slate-700/50 rounded-2xl overflow-hidden shadow-xl" data-popup-image="tank-preview.png">
+          <div class="grid grid-cols-1 lg:grid-cols-5">
+            <div class="lg:col-span-2 relative aspect-video lg:aspect-auto overflow-hidden bg-slate-800">
+              <div class="cert-skeleton absolute inset-0"></div><img data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%230b1220'/%3E%3Cg stroke='%231e293b' stroke-width='1'%3E%3Cline x1='0' y1='90' x2='640' y2='90'/%3E%3Cline x1='0' y1='180' x2='640' y2='180'/%3E%3Cline x1='0' y1='270' x2='640' y2='270'/%3E%3Cline x1='160' y1='0' x2='160' y2='360'/%3E%3Cline x1='320' y1='0' x2='320' y2='360'/%3E%3Cline x1='480' y1='0' x2='480' y2='360'/%3E%3C/g%3E%3Crect x='260' y='150' width='120' height='80' rx='10' fill='%230ea5e9'/%3E%3Crect x='300' y='130' width='40' height='40' rx='20' fill='%2338bdf8'/%3E%3Crect x='380' y='170' width='60' height='12' rx='6' fill='%2394a3b8'/%3E%3Ccircle cx='280' cy='230' r='18' fill='%23475569'/%3E%3Ccircle cx='360' cy='230' r='18' fill='%23475569'/%3E%3Ctext x='320' y='300' text-anchor='middle' fill='%23e2e8f0' font-size='24' font-weight='bold' font-family='Arial,sans-serif'%3ETANK 2 PALETAS%3C/text%3E%3C/svg%3E" alt="Tank 2 Paletas 项目预览" loading="lazy" decoding="async" class="cert-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700">
+            </div>
+            <div class="lg:col-span-3 p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-100">坦克对决：Tank 2 Paletas</h3>
+                <a href="https://tank2paletas.netlify.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-semibold hover:bg-cyan-500/20 transition-colors min-h-[44px]">
+                  访问站点
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">HTML5 Canvas</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">CSS3</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">JavaScript</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">Netlify</span>
+              </div>
+              <ul class="space-y-2.5 text-slate-400 text-sm sm:text-base">
+                <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">›</span>独立策划并开发一款科幻风格双人对战坦克游戏，负责游戏机制设计、碰撞检测、动画渲染、UI 界面与音效反馈的全栈实现。</li>
+                <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">›</span>通过 Canvas 自研渲染引擎实现子弹轨迹、爆炸特效与血条系统，优化帧率稳定性与操作跟手感，平均帧率稳定在 55fps 以上。</li>
+                <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">›</span>设计多关卡 Boss 战与道具掉落系统，丰富玩法层次，提升用户留存与复玩率。</li>
+                <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">›</span>使用 Netlify 完成自动化部署与域名绑定，项目上线后持续迭代修复 Bug 并收集用户反馈。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="reveal reveal-delay-1 flash-reveal glow-card no-hover-fill bg-slate-900/50 backdrop-blur-md border border-slate-700/50 rounded-2xl overflow-hidden shadow-xl" data-popup-image="guilin-preview.png">
+          <div class="grid grid-cols-1 lg:grid-cols-5">
+            <div class="lg:col-span-2 relative aspect-video lg:aspect-auto overflow-hidden bg-slate-800">
+              <div class="cert-skeleton absolute inset-0"></div>
+              <img data-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%230f172a'/%3E%3Cpath d='M0 360 L0 220 L120 120 L240 240 L360 140 L480 260 L640 180 L640 360 Z' fill='%231e40af' opacity='0.6'/%3E%3Cpath d='M0 360 L0 280 L100 200 L220 300 L340 220 L460 320 L640 260 L640 360 Z' fill='%230ea5e9' opacity='0.4'/%3E%3Crect x='0' y='300' width='640' height='60' fill='%230284c7' opacity='0.5'/%3E%3Ctext x='320' y='80' text-anchor='middle' fill='%23f0f9ff' font-size='32' font-weight='bold' font-family='Arial,sans-serif'%3EGUILIN LANDSCAPE%3C/text%3E%3Ctext x='320' y='115' text-anchor='middle' fill='%23bae6fd' font-size='16' font-family='Arial,sans-serif'%3Ehttps://guilinshanshui.netlify.app/%3C/text%3E%3C/svg%3E" alt="桂林山水项目预览" loading="lazy" decoding="async" class="cert-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700">
+            </div>
+            <div class="lg:col-span-3 p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-100">桂林山水 · 旅游文化展示网站</h3>
+                <a href="https://guilinshanshui.netlify.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-semibold hover:bg-emerald-500/20 transition-colors min-h-[44px]">
+                  访问站点
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">HTML5</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">CSS3</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">JavaScript</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">响应式布局</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">Netlify</span>
+              </div>
+              <ul class="space-y-2.5 text-slate-400 text-sm sm:text-base">
+                <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">›</span>独立开发以桂林山水为主题的旅游文化宣传网站，完成信息架构梳理、视觉风格设计、交互动效开发与移动端适配。</li>
+                <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">›</span>运用 CSS 动画与视差滚动技术增强沉浸式浏览体验，页面首屏加载时间控制在 2 秒以内。</li>
+                <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">›</span>通过响应式布局适配手机、平板与 PC 多端访问，提升页面可读性与导航效率。</li>
+                <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">›</span>结合图文、视频与交互地图多维度展示景点信息，项目上线后获得老师与同学正面反馈。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact" class="reveal">
+      <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900/80 to-slate-800/50 border border-slate-700/50 p-8 sm:p-12 text-center shadow-2xl">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-slate-100">期待与你交流</h2>
+        <p class="text-slate-400 mb-8 max-w-xl mx-auto">无论是项目合作、技术交流还是学习探讨，都欢迎通过邮件或电话联系我。</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="mailto:1718413091@qq.com" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-800/80 border border-slate-600 text-slate-100 hover:bg-slate-700 hover:border-slate-500 transition-all">
+            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+            1718413091@qq.com
+          </a>
+          <a href="tel:13751548379" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-800/80 border border-slate-600 text-slate-100 hover:bg-slate-700 hover:border-slate-500 transition-all">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+            13751548379
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-8 text-center text-slate-500 text-sm">
+    <p>© 2026 彭文佳 · 用热爱驱动成长</p>
+  </footer>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ========== 0. 动态背景 Canvas（星空 + 浮动粒子 + 星座连线） ==========
+      const bgCanvas = document.getElementById('bgCanvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      let bgWidth, bgHeight;
+      let bgParticles = [];
+      let bgStars = [];
+      let bgMouse = { x: null, y: null };
+      let bgFrame = 0;
+      let bgRafId = null;
+
+      function resizeBg() {
+        bgWidth = bgCanvas.width = window.innerWidth;
+        bgHeight = bgCanvas.height = window.innerHeight;
+      }
+
+      function initBgParticles() {
+        bgParticles = [];
+        bgStars = [];
+
+        // 星云粒子
+        const count = Math.min(35, Math.floor((bgWidth * bgHeight) / 35000));
+        for (let i = 0; i < count; i++) {
+          bgParticles.push({
+            x: Math.random() * bgWidth,
+            y: Math.random() * bgHeight,
+            baseX: Math.random() * bgWidth,
+            baseY: Math.random() * bgHeight,
+            size: Math.random() * 2.5 + 1,
+            speedX: (Math.random() - 0.5) * 0.3,
+            speedY: (Math.random() - 0.5) * 0.3,
+            color: ['rgba(34,211,238,', 'rgba(167,139,250,', 'rgba(52,211,153,'][Math.floor(Math.random() * 3)],
+            alpha: Math.random() * 0.4 + 0.2,
+            pulse: Math.random() * Math.PI * 2
+          });
+        }
+
+        // 星星
+        const starCount = Math.min(120, Math.floor((bgWidth * bgHeight) / 12000));
+        for (let i = 0; i < starCount; i++) {
+          bgStars.push({
+            x: Math.random() * bgWidth,
+            y: Math.random() * bgHeight,
+            size: Math.random() * 1.2 + 0.3,
+            alpha: Math.random(),
+            twinkleSpeed: 0.02 + Math.random() * 0.04
+          });
+        }
+      }
+
+      function drawBg() {
+        bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+        bgFrame++;
+
+        // 绘制星星
+        bgStars.forEach(star => {
+          star.alpha += star.twinkleSpeed;
+          const opacity = 0.3 + Math.abs(Math.sin(star.alpha)) * 0.7;
+          bgCtx.beginPath();
+          bgCtx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+          bgCtx.fillStyle = `rgba(255,255,255,${opacity * 0.7})`;
+          bgCtx.fill();
+        });
+
+        // 绘制星云粒子与连线
+        bgParticles.forEach((p, i) => {
+          // 鼠标视差
+          let dx = 0, dy = 0;
+          if (bgMouse.x !== null) {
+            dx = (bgMouse.x - bgWidth / 2) * 0.015 * (i % 3 + 1);
+            dy = (bgMouse.y - bgHeight / 2) * 0.015 * (i % 3 + 1);
+          }
+
+          p.x += p.speedX;
+          p.y += p.speedY;
+
+          // 边界回绕
+          if (p.x < -50) p.x = bgWidth + 50;
+          if (p.x > bgWidth + 50) p.x = -50;
+          if (p.y < -50) p.y = bgHeight + 50;
+          if (p.y > bgHeight + 50) p.y = -50;
+
+          const pulseAlpha = p.alpha + Math.sin(bgFrame * 0.02 + p.pulse) * 0.1;
+          const drawX = p.x + dx;
+          const drawY = p.y + dy;
+
+          bgCtx.beginPath();
+          bgCtx.arc(drawX, drawY, p.size, 0, Math.PI * 2);
+          bgCtx.fillStyle = p.color + Math.max(0.1, Math.min(0.6, pulseAlpha)) + ')';
+          bgCtx.fill();
+
+          // 星座连线
+          for (let j = i + 1; j < bgParticles.length; j++) {
+            const p2 = bgParticles[j];
+            const p2dx = (bgMouse.x !== null) ? (bgMouse.x - bgWidth / 2) * 0.015 * (j % 3 + 1) : 0;
+            const p2dy = (bgMouse.y !== null) ? (bgMouse.y - bgHeight / 2) * 0.015 * (j % 3 + 1) : 0;
+            const dist = Math.hypot(drawX - (p2.x + p2dx), drawY - (p2.y + p2dy));
+            if (dist < 160) {
+              bgCtx.beginPath();
+              bgCtx.moveTo(drawX, drawY);
+              bgCtx.lineTo(p2.x + p2dx, p2.y + p2dy);
+              bgCtx.strokeStyle = `rgba(148,163,184,${0.12 * (1 - dist / 160)})`;
+              bgCtx.lineWidth = 0.8;
+              bgCtx.stroke();
+            }
+          }
+        });
+
+        bgRafId = requestAnimationFrame(drawBg);
+      }
+
+      resizeBg();
+      initBgParticles();
+      drawBg();
+
+      window.addEventListener('resize', () => {
+        resizeBg();
+        initBgParticles();
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        bgMouse.x = e.clientX;
+        bgMouse.y = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        bgMouse.x = null;
+        bgMouse.y = null;
+      });
+
+      // 标签页不可见时暂停背景动画，节省电量
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          cancelAnimationFrame(bgRafId);
+        } else {
+          drawBg();
+        }
+      });
+
+
+      // ========== 1. 打字机效果（原生 JS） ==========
+      const typewriterEl = document.getElementById('typewriter');
+      const keywords = ['AI 应用实践者', '数据驱动探索者', '智能交互学习者', '全栈开发学习者'];
+      let keywordIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      let typeDelay = 120;
+
+      function type() {
+        const current = keywords[keywordIndex];
+        if (isDeleting) {
+          typewriterEl.textContent = current.substring(0, charIndex - 1);
+          charIndex--;
+          typeDelay = 45;
+        } else {
+          typewriterEl.textContent = current.substring(0, charIndex + 1);
+          charIndex++;
+          typeDelay = 120;
+        }
+
+        if (!isDeleting && charIndex === current.length) {
+          isDeleting = true;
+          typeDelay = 1800; // 完整显示后停顿
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          keywordIndex = (keywordIndex + 1) % keywords.length;
+          typeDelay = 400; // 切换词前停顿
+        }
+
+        setTimeout(type, typeDelay);
+      }
+
+      // 初始显示第一个词，避免无 JS 时空白
+      typewriterEl.textContent = keywords[0];
+      setTimeout(type, 1500);
+
+
+      // ========== 2. 全局滚动进度条 ==========
+      const progressBar = document.getElementById('progressBar');
+      let ticking = false;
+
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = progress + '%';
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          requestAnimationFrame(updateProgress);
+          ticking = true;
+        }
+      }, { passive: true });
+
+
+      // ========== 2.5 滚动视差 + 滚动火花 ==========
+      const parallaxElements = document.querySelectorAll('.parallax-layer');
+      let lastScrollY = 0;
+      let scrollVelocity = 0;
+      let sparkThrottle = 0;
+      const sparkColors = ['#22d3ee', '#34d399', '#a78bfa', '#fbbf24', '#f472b6'];
+
+      function updateParallax() {
+        const scrollTop = window.scrollY;
+        scrollVelocity = scrollTop - lastScrollY;
+        lastScrollY = scrollTop;
+
+        parallaxElements.forEach(el => {
+          const speed = parseFloat(el.dataset.speed) || 0.1;
+          const yPos = scrollTop * speed;
+          // 极光 blob 通过 CSS 变量叠加视差，保留 floatBlob 动画
+          if (el.classList.contains('aurora-blob')) {
+            el.style.setProperty('--parallax-y', `${yPos}px`);
+          } else {
+            el.style.transform = `translateY(${yPos}px)`;
+          }
+        });
+
+        // 滚动火花：仅当滚动速度较快且经过节流时生成
+        const absVelocity = Math.abs(scrollVelocity);
+        if (absVelocity > 6 && sparkThrottle <= 0) {
+          spawnScrollSpark(scrollVelocity > 0 ? 'down' : 'up');
+          sparkThrottle = absVelocity > 25 ? 2 : 4;
+        }
+        if (sparkThrottle > 0) sparkThrottle--;
+      }
+
+      function spawnScrollSpark(direction) {
+        const spark = document.createElement('div');
+        spark.className = 'scroll-spark';
+        const size = Math.random() * 3 + 2;
+        const x = Math.random() * window.innerWidth;
+        const y = direction === 'down'
+          ? Math.random() * window.innerHeight * 0.3
+          : window.innerHeight - Math.random() * window.innerHeight * 0.3;
+        const color = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+        const drift = direction === 'down' ? (80 + Math.random() * 60) + 'px' : (-80 - Math.random() * 60) + 'px';
+
+        spark.style.cssText = `
+          width: ${size}px;
+          height: ${size}px;
+          left: ${x}px;
+          top: ${y}px;
+          background: ${color};
+          box-shadow: 0 0 ${size * 2}px ${color};
+          --spark-drift: ${drift};
+        `;
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 950);
+      }
+
+      window.addEventListener('scroll', function() {
+        requestAnimationFrame(updateParallax);
+      }, { passive: true });
+
+
+      // ========== 3. 导航栏滚动效果 + 移动端菜单 ==========
+      const navInner = document.getElementById('navInner');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      let menuOpen = false;
+
+      function updateNav() {
+        if (window.scrollY > 40) {
+          navInner.classList.add('bg-slate-900/85', 'backdrop-blur-lg', 'border-slate-700/50', 'shadow-lg');
+          navInner.classList.remove('border-transparent');
+        } else {
+          navInner.classList.remove('bg-slate-900/85', 'backdrop-blur-lg', 'border-slate-700/50', 'shadow-lg');
+          navInner.classList.add('border-transparent');
+        }
+      }
+
+      window.addEventListener('scroll', function() {
+        requestAnimationFrame(updateNav);
+      }, { passive: true });
+      updateNav();
+
+      mobileMenuBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        menuOpen = !menuOpen;
+        mobileMenu.classList.toggle('hidden', !menuOpen);
+      });
+
+      document.querySelectorAll('#mobileMenu a').forEach(link => {
+        link.addEventListener('click', () => {
+          menuOpen = false;
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      document.addEventListener('click', function(e) {
+        if (menuOpen && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+          menuOpen = false;
+          mobileMenu.classList.add('hidden');
+        }
+      });
+
+
+      // ========== 4. 视差卡片渐入（IntersectionObserver） ==========
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            if (entry.target.classList.contains('flash-reveal')) {
+              entry.target.classList.add('do-flash');
+            }
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+
+      // ========== 5. 图片懒加载 ==========
+      const imgObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            const src = img.dataset.src;
+            if (src) {
+              const temp = new Image();
+              temp.onload = () => {
+                img.src = src;
+                img.classList.add('loaded');
+              };
+              temp.onerror = () => img.classList.add('loaded');
+              temp.src = src;
+            }
+            imgObserver.unobserve(img);
+          }
+        });
+      }, { rootMargin: '120px 0px' });
+
+      document.querySelectorAll('img[data-src]').forEach(img => imgObserver.observe(img));
+
+
+      // ========== 6. 卡片光晕跟随鼠标 + 注入悬停填充层 ==========
+      document.querySelectorAll('.glow-card').forEach(card => {
+        // 注入彩色悬停填充层（避免与 flash-reveal 的 ::after 冲突；no-hover-fill 卡片跳过）
+        if (!card.classList.contains('no-hover-fill') && !card.querySelector('.hover-fill')) {
+          const fill = document.createElement('div');
+          const theme = card.dataset.hoverTheme || 'cyan';
+          fill.className = `hover-fill theme-${theme}`;
+          fill.setAttribute('aria-hidden', 'true');
+          card.insertBefore(fill, card.firstChild);
+        }
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+
+      // ========== 6.5 证书卡片：鼠标轨迹丛生树木 ==========
+      const certSection = document.getElementById('certificates');
+      if (certSection) {
+        const foliageSets = [
+          ['#22c55e', '#16a34a', '#15803d'],
+          ['#4ade80', '#22c55e', '#15803d'],
+          ['#84cc16', '#65a30d', '#3f6212'],
+          ['#10b981', '#059669', '#047857'],
+          ['#34d399', '#10b981', '#065f46']
+        ];
+
+        // 更真实的树模型：锥形树干 + 三层蓬松树冠 + 随机花果点缀
+        const treeSvg = (colors, hasFlower, uid) => {
+          const [c1, c2, c3] = colors;
+          const flowerDots = hasFlower ? `
+            <circle cx="14" cy="18" r="1.6" fill="#fef08a" opacity="0.9"/>
+            <circle cx="26" cy="22" r="1.4" fill="#fecaca" opacity="0.85"/>
+            <circle cx="20" cy="12" r="1.5" fill="#fef08a" opacity="0.9"/>
+            <circle cx="10" cy="28" r="1.3" fill="#fecaca" opacity="0.8"/>
+          ` : '';
+          return `
+          <svg viewBox="0 0 40 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="overflow:visible">
+            <defs>
+              <linearGradient id="trunkGrad-${uid}" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#5d3a1a"/>
+                <stop offset="40%" stop-color="#8b5a2b"/>
+                <stop offset="100%" stop-color="#4a2e15"/>
+              </linearGradient>
+            </defs>
+            <!-- 树干：上细下粗更自然 -->
+            <path d="M18,68 L22,68 L20.5,45 L19.5,45 Z" fill="url(#trunkGrad-${uid})"/>
+            <path d="M19.5,55 Q16,48 13,44" stroke="#5d3a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M20.5,52 Q24,46 28,42" stroke="#5d3a1a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+            <!-- 后层树冠（深色，偏大） -->
+            <ellipse cx="20" cy="36" rx="14" ry="12" fill="${c3}" opacity="0.85"/>
+            <ellipse cx="14" cy="30" rx="10" ry="9" fill="${c3}" opacity="0.8"/>
+            <ellipse cx="26" cy="30" rx="10" ry="9" fill="${c3}" opacity="0.8"/>
+            <ellipse cx="20" cy="22" rx="9" ry="9" fill="${c3}" opacity="0.8"/>
+
+            <!-- 中层树冠 -->
+            <ellipse cx="20" cy="34" rx="11" ry="10" fill="${c2}" opacity="0.9"/>
+            <ellipse cx="15" cy="28" rx="8" ry="8" fill="${c2}" opacity="0.85"/>
+            <ellipse cx="25" cy="28" rx="8" ry="8" fill="${c2}" opacity="0.85"/>
+            <ellipse cx="20" cy="20" rx="7" ry="7.5" fill="${c2}" opacity="0.85"/>
+
+            <!-- 前层树冠（亮色高光） -->
+            <ellipse cx="20" cy="32" rx="8" ry="7.5" fill="${c1}" opacity="0.95"/>
+            <ellipse cx="16" cy="26" rx="6" ry="6" fill="${c1}" opacity="0.9"/>
+            <ellipse cx="24" cy="26" rx="6" ry="6" fill="${c1}" opacity="0.9"/>
+            <ellipse cx="20" cy="18" rx="5" ry="5.5" fill="${c1}" opacity="0.9"/>
+
+            ${flowerDots}
+          </svg>
+          `;
+        };
+
+        const grassSvg = (color) => `
+          <svg viewBox="0 0 30 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="overflow:visible">
+            <path d="M5,12 Q4,4 2,0" stroke="${color}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.85"/>
+            <path d="M10,12 Q10,3 8,1" stroke="${color}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.9"/>
+            <path d="M15,12 Q16,4 18,0" stroke="${color}" stroke-width="1.7" fill="none" stroke-linecap="round" opacity="0.85"/>
+            <path d="M20,12 Q22,5 24,2" stroke="${color}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.9"/>
+            <path d="M25,12 Q26,4 28,1" stroke="${color}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.85"/>
+          </svg>
+        `;
+
+        function createSingleTree(x, y, baseSize, card, index, total) {
+          const colors = foliageSets[Math.floor(Math.random() * foliageSets.length)];
+          const size = baseSize * (0.65 + Math.random() * 0.55);
+          const depth = (index / Math.max(total - 1, 1)); // 0~1 前后层次
+          const rotation = (Math.random() - 0.5) * 22;
+          const zOffset = (depth - 0.5) * 40; // 前后错开
+          const scaleZ = 0.85 + depth * 0.25;
+          const opacityStart = 0.75 + depth * 0.25;
+          const hasFlower = Math.random() > 0.65;
+          const uid = Math.random().toString(36).slice(2, 8);
+
+          const tree = document.createElement('div');
+          tree.className = 'tree-sprite';
+          // 让树底部不超出卡片下边界，视觉基座与鼠标点对齐
+          tree.style.cssText = `
+            width: ${size}px;
+            height: ${size * 1.4}px;
+            left: ${x - size / 2}px;
+            top: ${y - size * 1.35}px;
+            z-index: ${Math.floor(depth * 10)};
+            opacity: ${opacityStart};
+            --start-rotate: ${rotation - 8}deg;
+            --mid-rotate: ${rotation + 5}deg;
+            --end-rotate: ${rotation - 3}deg;
+          `;
+          tree.innerHTML = `<div style="width:100%;height:100%;transform-style:preserve-3d;transform:rotate(${rotation}deg) rotateY(${zOffset}deg) scale(${scaleZ})">${treeSvg(colors, hasFlower, uid)}</div>`;
+
+          card.appendChild(tree);
+          setTimeout(() => tree.remove(), 1900);
+        }
+
+        function createGrass(x, y, card) {
+          const grassColors = ['#4ade80', '#22c55e', '#16a34a', '#84cc16'];
+          const color = grassColors[Math.floor(Math.random() * grassColors.length)];
+          const size = 18 + Math.random() * 16;
+          const grass = document.createElement('div');
+          grass.className = 'grass-sprite';
+          grass.style.cssText = `
+            width: ${size}px;
+            height: ${size * 0.28}px;
+            left: ${x - size / 2}px;
+            top: ${y - size * 0.22}px;
+          `;
+          grass.innerHTML = grassSvg(color);
+          card.appendChild(grass);
+          setTimeout(() => grass.remove(), 1600);
+        }
+
+        // 生成树丛（4-6 棵簇拥生长）
+        function createTreeCluster(x, y, card) {
+          const clusterSize = 4 + Math.floor(Math.random() * 3);
+          const baseSize = 26 + Math.random() * 20;
+          const clusterRadius = baseSize * 0.5;
+
+          for (let i = 0; i < clusterSize; i++) {
+            const angle = (i / clusterSize) * Math.PI * 2 + (Math.random() - 0.5) * 0.8;
+            const distance = Math.random() * clusterRadius;
+            const offsetX = Math.cos(angle) * distance;
+            const offsetY = Math.sin(angle) * distance * 0.3;
+            const stagger = i * 45;
+            setTimeout(() => {
+              createSingleTree(x + offsetX, y + offsetY, baseSize, card, i, clusterSize);
+            }, stagger);
+          }
+
+          // 底部草丛点缀，限制在鼠标点上方
+          for (let g = 0; g < 3; g++) {
+            const gx = x + (Math.random() - 0.5) * baseSize * 0.9;
+            const gy = y + baseSize * 0.02;
+            setTimeout(() => createGrass(gx, gy, card), g * 60);
+          }
+        }
+
+        certSection.querySelectorAll('.glow-card').forEach(card => {
+          let lastTreeTime = 0;
+
+          card.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTreeTime < 140) return;
+            lastTreeTime = now;
+
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            createTreeCluster(x, y, card);
+          });
+        });
+      }
+
+
+      // ========== 6.6 项目经历：触碰点位旋转弹出占位图片 ==========
+      const projectSection = document.getElementById('projects');
+      if (projectSection) {
+        const projectCards = projectSection.querySelectorAll('.glow-card');
+
+        projectCards.forEach(card => {
+          let popup = null;
+          let hideTimer = null;
+
+          const popupImage = card.dataset.popupImage;
+
+          const showPopup = (clientX, clientY) => {
+            if (!popup) {
+              popup = document.createElement('div');
+              popup.className = 'project-popup';
+              if (popupImage) {
+                popup.innerHTML = `<img src="${popupImage}" alt="项目预览" class="w-full h-full object-contain rounded-xl" onerror="this.outerHTML='<div class=\\'flex flex-col items-center justify-center h-full text-xs text-center text-slate-400 px-2 gap-1\\'><span>图片未找到</span><span>请将截图保存到</span><span class=\\'text-cyan-400\\'>tank-preview.png</span></div>'">`;
+              } else {
+                popup.innerHTML = `
+                  <div class="flex flex-col items-center gap-1.5">
+                    <svg class="w-7 h-7 text-cyan-400/70" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a2.25 2.25 0 0 0 2.25-2.25V6a2.25 2.25 0 0 0-2.25-2.25H3.75A2.25 2.25 0 0 0 1.5 6v12a2.25 2.25 0 0 0 2.25 2.25Z"/>
+                    </svg>
+                    <span>图片占位</span>
+                  </div>
+                `;
+              }
+              document.body.appendChild(popup);
+            }
+            popup.style.left = clientX + 'px';
+            popup.style.top = clientY + 'px';
+            popup.classList.add('show');
+            clearTimeout(hideTimer);
+          };
+
+          const hidePopup = () => {
+            if (popup) {
+              popup.classList.remove('show');
+              hideTimer = setTimeout(() => {
+                if (popup && !popup.classList.contains('show')) {
+                  popup.remove();
+                  popup = null;
+                }
+              }, 350);
+            }
+          };
+
+          card.addEventListener('mousemove', (e) => {
+            showPopup(e.clientX, e.clientY);
+          });
+
+          card.addEventListener('mouseleave', hidePopup);
+
+          // 移动端触碰支持
+          card.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            showPopup(touch.clientX, touch.clientY);
+          }, { passive: true });
+
+          card.addEventListener('touchend', hidePopup);
+        });
+      }
+
+
+      // ========== 7. 气泡提示 ==========
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toast.classList.remove('hide');
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+          toast.classList.add('hide');
+        }, 2200);
+      }
+
+
+      // ========== 8. Confetti 粒子系统（原生 Canvas） ==========
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animationId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const colors = ['#22d3ee', '#34d399', '#a78bfa', '#fbbf24', '#f472b6', '#60a5fa'];
+
+      function createParticle(x, y) {
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = 2 + Math.random() * 5;
+        return {
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * velocity,
+          vy: Math.sin(angle) * velocity - 2,
+          gravity: 0.18,
+          friction: 0.96,
+          size: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 10,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.01
+        };
+      }
+
+      function fireConfetti(x, y) {
+        for (let i = 0; i < 60; i++) {
+          particles.push(createParticle(x, y));
+        }
+        if (!animationId) {
+          animateConfetti();
+        }
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((p, index) => {
+          p.vx *= p.friction;
+          p.vy *= p.friction;
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotationSpeed;
+          p.life -= p.decay;
+
+          if (p.life > 0) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size / 1.5);
+            ctx.restore();
+          } else {
+            particles.splice(index, 1);
+          }
+        });
+
+        if (particles.length > 0) {
+          animationId = requestAnimationFrame(animateConfetti);
+        } else {
+          animationId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+
+      // ========== 9. 复制邮箱 & 打招呼 ==========
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const sayHiBtn = document.getElementById('sayHiBtn');
+      const email = '1718413091@qq.com';
+
+      copyEmailBtn.addEventListener('click', function(e) {
+        const rect = copyEmailBtn.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        fireConfetti(x, y);
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => {
+            showToast('邮箱已复制到剪贴板');
+          }).catch(() => {
+            showToast('邮箱：' + email);
+          });
+        } else {
+          // 降级方案
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('邮箱已复制到剪贴板');
+          } catch (err) {
+            showToast('邮箱：' + email);
+          }
+          document.body.removeChild(ta);
+        }
+      });
+
+      sayHiBtn.addEventListener('click', function(e) {
+        const rect = sayHiBtn.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        fireConfetti(x, y);
+        showToast('已打开邮件客户端，期待你的来信 ✉️');
+      });
+
+    })();
+  </script>
+</body>
+</html>
